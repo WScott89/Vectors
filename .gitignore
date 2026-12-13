@@ -1,0 +1,12 @@
+# IDE files
+.vscode/
+
+# Build files
+build/
+
+# Compiled files
+*.c
+*.so
+
+# Tests
+/test.py
