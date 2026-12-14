@@ -160,3 +160,48 @@ cdef class Matrix:
 
         return result
 
+    def __eq__(self, other):
+        """Checks if two matrices are equal"""
+
+        cdef int i, j
+
+        if not isinstance(other, Matrix):
+            return False
+
+        cdef Matrix mat2 = other
+
+        if self.m != mat2.m:
+            return False
+        if self.n != mat2.n:
+            return False
+
+        for i in range(self.m):
+            for j in range(self.n):
+
+                if abs(self.elements[i, j] - mat2.elements[i, j]) > 1e-9:
+                    return False
+
+        return True
+
+    def __ne__(self, other):
+        """Checks if two matrices are equal"""
+
+        cdef int i, j
+
+        if not isinstance(other, Matrix):
+            return True
+
+        cdef Matrix mat2 = other
+
+        if self.m != mat2.m:
+            return True
+        if self.n != mat2.n:
+            return True
+
+        for i in range(self.m):
+            for j in range(self.n):
+
+                if abs(self.elements[i, j] - mat2.elements[i, j]) > 1e-9:
+                    return True
+
+        return False
